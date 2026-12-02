@@ -21,7 +21,7 @@ fn main() {
         io::stdin().read_line(&mut input).unwrap();
         let input: &str = input.trim();
         match input {
-            "1" => open_project(),
+            "1" => list_project(&projects),
             "2" => add_project(&mut projects),
             "3" => update_project(),
             "4" => delete_project(),
@@ -34,8 +34,10 @@ fn main() {
     }
 }
 
-fn open_project() {
-    println!("Opening Project...");
+fn list_project(projects: &Vec<Project>) {
+    for p in projects {
+        println!("{}", p.path);
+    }
 }
 
 fn add_project(projects: &mut Vec<Project>) {
