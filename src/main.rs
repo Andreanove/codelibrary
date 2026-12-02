@@ -23,7 +23,7 @@ fn main() {
         io::stdin().read_line(&mut input).unwrap();
         let input: &str = input.trim();
         match input {
-            "1" => list_projects(&projects),
+            "1" => list_projects(),
             "2" => add_project(&mut projects),
             "3" => update_project(),
             "4" => delete_project(),
@@ -36,8 +36,10 @@ fn main() {
     }
 }
 
-fn list_projects(projects: &Vec<Project>) {
-    for p in projects {
+fn list_projects() {
+    let text: String = std::fs::read_to_string("data.json").unwrap();
+    let data: Vec<Project> = serde_json::from_str(&text).unwrap();
+    for p in data {
         println!("{}", p.path);
     }
 }
@@ -56,7 +58,7 @@ fn add_project(projects: &mut Vec<Project>) {
         let p: Project = Project { path: project_path };
         println!("Adding Project: {}", p.path);
         projects.push(p);
-        save_project(&projects);
+        save_project(projects);
     } else {
         println!("Project path is not valid folder.");
     }
