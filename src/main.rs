@@ -1,12 +1,15 @@
-use std::{io};
-use std::io::{Write};
+use std::io;
+use std::io::Write;
+use std::path::Path;
 
-const APP_NAME: &str= "CodeLibrary";
+const APP_NAME: &str = "CodeLibrary";
 
 fn main() {
     println!("Welcome to {}", APP_NAME);
     loop {
-        println!(" 1.Open Project \n 2.Add Project \n 3.Update Project \n 4.Delete Project \n 5.Exit");
+        println!(
+            " 1.Open Project \n 2.Add Project \n 3.Update Project \n 4.Delete Project \n 5.Exit"
+        );
         print!("You selected: ");
         io::stdout().flush().unwrap();
         let mut input = String::new();
@@ -21,23 +24,32 @@ fn main() {
                 println!("Exiting...");
                 break;
             }
-            _ => println!("Invalid input. Please try again.")
+            _ => println!("Invalid input. Please try again."),
         };
     }
 }
 
-fn open_project(){
+fn open_project() {
     println!("Opening Project...");
 }
 
 fn add_project() {
-    println!("Adding Project...");
+    print!("Enter project path: ");
+    io::stdout().flush().unwrap();
+    let mut project_path = String::new();
+    io::stdin().read_line(&mut project_path).unwrap();
+    let project_path = project_path.trim();
+    if Path::new(project_path).exists() {
+        println!("Adding Project: {}", project_path);
+    } else {
+        println!("Project path does not exist.");
+    }
 }
 
-fn update_project(){
+fn update_project() {
     println!("Updating Project...");
 }
 
-fn delete_project(){
+fn delete_project() {
     println!("Deleting Project...");
 }
