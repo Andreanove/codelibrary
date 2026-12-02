@@ -4,7 +4,12 @@ use std::path::Path;
 
 const APP_NAME: &str = "CodeLibrary";
 
+struct Project {
+    path: String,
+}
+
 fn main() {
+    let mut projects: Vec<Project> = Vec::new();
     println!("Welcome to {}", APP_NAME);
     loop {
         println!(
@@ -12,12 +17,12 @@ fn main() {
         );
         print!("You selected: ");
         io::stdout().flush().unwrap();
-        let mut input = String::new();
+        let mut input: String = String::new();
         io::stdin().read_line(&mut input).unwrap();
-        let input = input.trim();
+        let input: &str = input.trim();
         match input {
             "1" => open_project(),
-            "2" => add_project(),
+            "2" => add_project(&mut projects),
             "3" => update_project(),
             "4" => delete_project(),
             "5" => {
@@ -33,23 +38,29 @@ fn open_project() {
     println!("Opening Project...");
 }
 
-fn add_project() {
+fn add_project(projects: &mut Vec<Project>) {
     print!("Enter project path: ");
+
     io::stdout().flush().unwrap();
-    let mut project_path = String::new();
+    let mut project_path: String = String::new();
+
     io::stdin().read_line(&mut project_path).unwrap();
-    let project_path = project_path.trim();
-    if Path::new(project_path).exists() {
-        println!("Adding Project: {}", project_path);
+
+    let project_path: String = project_path.trim().to_string();
+
+    if Path::new(&project_path).is_dir() {
+        let p: Project = Project { path: project_path };
+        println!("Adding Project: {}", p.path);
+        projects.push(p);
     } else {
-        println!("Project path does not exist.");
+        println!("Project path is not valid folder.");
     }
 }
 
 fn update_project() {
-    println!("Updating Project...");
+    //TODO: Implement update project functionality
 }
 
 fn delete_project() {
-    println!("Deleting Project...");
+    // TODO: Implement delete project functionality
 }
