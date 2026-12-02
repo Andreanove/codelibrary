@@ -1,9 +1,11 @@
+use serde::{Deserialize, Serialize};
 use std::io;
 use std::io::Write;
 use std::path::Path;
 
 const APP_NAME: &str = "CodeLibrary";
 
+#[derive(Serialize, Deserialize)]
 struct Project {
     path: String,
 }
@@ -21,7 +23,7 @@ fn main() {
         io::stdin().read_line(&mut input).unwrap();
         let input: &str = input.trim();
         match input {
-            "1" => list_project(&projects),
+            "1" => list_projects(&projects),
             "2" => add_project(&mut projects),
             "3" => update_project(),
             "4" => delete_project(),
@@ -34,7 +36,7 @@ fn main() {
     }
 }
 
-fn list_project(projects: &Vec<Project>) {
+fn list_projects(projects: &Vec<Project>) {
     for p in projects {
         println!("{}", p.path);
     }
@@ -54,6 +56,7 @@ fn add_project(projects: &mut Vec<Project>) {
         let p: Project = Project { path: project_path };
         println!("Adding Project: {}", p.path);
         projects.push(p);
+        save_project(&projects);
     } else {
         println!("Project path is not valid folder.");
     }
@@ -65,4 +68,10 @@ fn update_project() {
 
 fn delete_project() {
     // TODO: Implement delete project functionality
+}
+
+fn save_project(projects: &Vec<Project>) {
+    let json: String = serde_json::to_string_pretty(&projects).unwrap();
+    std::fs::write("data.json", json).unwrap();
+    println!("Success");
 }
