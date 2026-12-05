@@ -1,5 +1,4 @@
 use serde::{Deserialize, Serialize};
-use std::fmt::Debug;
 use std::io;
 use std::io::Write;
 use std::path::Path;
@@ -131,7 +130,7 @@ fn delete_project() {
     // TODO: Implement delete project functionality
 }
 
-fn save_project(projects: &Vec<Project>) {
+fn save_project(projects: &[Project]) {
     let json: String = serde_json::to_string_pretty(&projects).unwrap();
     std::fs::write("data.json", json).unwrap();
     println!("Success");
