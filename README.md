@@ -1,6 +1,6 @@
 # CodeLibrary
 
-A lightweight, Steam Library–inspired local project manager built with **Rust (Edition 2024)** and **GPUI**, targeting **Linux Fedora (Wayland)**.
+A lightweight, Steam Library–inspired local project manager built with **Rust (Edition 2024)** and **GPUI**, targeting cross-platform desktops (**Linux** primary, followed by **Windows** and **macOS**).
 
 CodeLibrary helps you organize local coding projects, detect tech stacks, launch your editor, and track session codetime—starting with a pure CLI core and evolving into a native desktop app.
 
@@ -10,14 +10,14 @@ CodeLibrary helps you organize local coding projects, detect tech stacks, launch
 
 > **Work in Progress — `v0.1.0` (CLI Core MVP)**
 >
-> Currently in early development, focusing on the core data model, local folder scanning, XDG JSON persistence, and session tracking in Rust. The native GPUI desktop interface begins in `v0.2.0`.
+> Currently in early development, focusing on the core data model, local folder scanning, OS-standard local JSON storage, and session tracking in Rust. The native GPUI desktop interface begins in `v0.2.0`.
 
 ---
 
 ## Roadmap
 
-- **`v0.1.0` — CLI Core:** Local folder scanning, stack & `.git` detection, centralized XDG JSON storage, VS Code launcher, and session codetime tracking (`src/lib.rs` + CLI).
-- **`v0.2.0` — GPUI Desktop MVP:** Native Fedora window, 3-pane Steam-like layout, Home shelves, Project Detail view, live session timer, and low-CPU background mode.
+- **`v0.1.0` — CLI Core:** Local folder scanning, stack & `.git` detection, centralized OS-standard JSON storage, VS Code launcher, and session codetime tracking (`src/lib.rs` + CLI).
+- **`v0.2.0` — GPUI Desktop MVP:** Native desktop window (Linux first, then Windows & macOS), 3-pane Steam-like layout, Home shelves, Project Detail view, live session timer, and low-CPU background mode.
 - **`v0.3.0` — Daily Workflow:** 3-column Kanban board, dev journal & `TODO`/`FIXME` scanner, local Git operations, launch profiles, and `Ctrl+K` Command Palette.
 - **`v1.0.0` — First Stable Release:** GitHub PR/Issue/CI integration, project health checks, and Profile Analytics (26-week heatmap, 24h distribution, streaks, achievements).
 
@@ -56,7 +56,7 @@ Feedback, code reviews, and idiomatic Rust tips from fellow developers are alway
 
 ## Documentation
 
-- [Architecture Blueprint](./ARCHITECTURE.md) — System layers, XDG data/storage model, session lifecycle, module map, and ADRs.
+- [Architecture Blueprint](./ARCHITECTURE.md) — System layers, OS-standard data/storage model, session lifecycle, module map, and ADRs.
 
 ---
 
