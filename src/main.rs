@@ -12,8 +12,12 @@ fn main() {
         .expect("Failed to read_line");
     let clean_input = input.trim().parse::<u32>();
     match clean_input {
-        Ok(1) => println!("Open"),
-        Ok(2) => println!("Add"),
+        Ok(1) => open_projects(),
+        Ok(2) => add_project(),
         _ => println!("Error"),
     }
 }
+
+fn open_projects() {}
+
+fn add_project() {}
